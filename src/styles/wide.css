@@ -1,0 +1,49 @@
+/* Computers and landscape tablets (960 px and up). Phones keep the single column everything else
+   in these files describes; this file only widens it. */
+@media (min-width:960px){
+  .wrap{max-width:1120px;padding:20px 32px 48px}
+  .wrap.home,.wrap.doc{padding:20px 32px 48px}
+
+  /* Home: the games on the left, a table mid-hand on the right. */
+  .wrap.home{display:grid;grid-template-columns:minmax(0,1fr) 384px;column-gap:88px;grid-template-rows:repeat(3,auto) 1fr}
+  .home > *{grid-column:1}
+  .home > .top,.home > .home-notes,.home > .site-links{grid-column:1/-1}
+  .home-head{grid-template-columns:1fr;margin:24px 0 16px}
+  .home-head h1{font-size:60px;line-height:1.02;letter-spacing:-.01em}
+  .home-fan{display:none}
+  .home-lead{font-size:18px;max-width:34em}
+  .home-table{display:block;grid-column:2;grid-row:2/5;margin:8px 0 0}
+  .home-table .dealer{display:none}
+  .home-table figcaption{font-size:15px;line-height:1.45;color:var(--muted);text-align:center;text-wrap:balance}
+  .home-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+  .home-notes > p{margin:0!important}
+
+  /* Games: the table stays put on the left; scores, questions, and the read are on the right. */
+  body[data-game] .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:64px;grid-template-rows:repeat(20,auto) 1fr}
+  body[data-game] .wrap > *{grid-column:2;min-width:0}
+  body[data-game] .wrap > .top{grid-column:1/-1;margin-bottom:12px}
+  body[data-game] .table{grid-column:1;grid-row:2/-1;align-self:start;position:sticky;top:12px;width:min(100%,max(340px,calc((100vh - 100px)/1.6)))}
+  /* Questions open over the right column, so the table and its chips stay in view. */
+  body[data-game] .modal{justify-content:flex-end;align-items:flex-start;background:none;padding:84px max(32px,calc((100vw - 1120px)/2 + 32px)) 24px 24px}
+  body[data-game] .modal .box{max-width:440px;max-height:calc(100vh - 108px);padding:24px 24px 20px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+  body[data-game] .modal .peek{display:none}
+  body[data-game]:has(.modal.open) .wrap > :not(.top,.table,.modal){visibility:hidden}
+
+  /* For schools: steps in a row, lists and the pilot form side by side. */
+  .sch-hero{padding:48px}
+  .sch-hero h1{font-size:48px;max-width:14em;text-wrap:balance}
+  .sch-hero p{font-size:18px;max-width:40em;margin-bottom:20px}
+  .doc .sch-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid var(--line)}
+  .doc .sch-steps li,.doc .sch-steps li:last-child{border:0;padding:16px 0 0 32px}
+  .sch-steps li::before{top:16px}
+  .sch-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;align-items:start}
+  .sch-cols h2,.sch-cols .sch-form{margin-top:48px}
+  .sch-form{padding:24px}
+
+  /* Reading pages and the sign-in, join, and class pages: wider, still an easy line length. */
+  body:not([data-game],[data-page=home],[data-page=schools]) .wrap{max-width:744px}
+  body[data-page=teach] .wrap{max-width:880px}
+  .teach .tiles{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 24px}
+  .teach .cls-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teach .srow{grid-template-columns:1fr 200px 64px 56px}
+}

@@ -69,11 +69,13 @@ function renderLog(): void {
  * While a question is up, the page behind it is pinned where it was. On phones, the keyboard
  * opening for the answer box would otherwise scroll the page, and after "Back to the action" the
  * table would be out of view. When the question closes (or "Look at the table" hides it), the
- * page goes back to exactly where it was.
+ * page goes back to exactly where it was. On a computer the table sits beside the question and
+ * never leaves the screen (styles/wide.css), so nothing is pinned.
  */
+const wide = matchMedia('(min-width:960px)');
 let pinnedAt: number | null = null;
 function pinPage(): void {
-  if (pinnedAt != null) return;
+  if (pinnedAt != null || wide.matches) return;
   pinnedAt = window.scrollY;
   const b = document.body.style;
   b.position = 'fixed'; b.top = `-${pinnedAt}px`; b.left = '0'; b.right = '0';

@@ -27,6 +27,7 @@
 .gdaily::after{content:"›";grid-area:1/2/3/3;color:var(--muted);font-size:20px;line-height:1}
 /* The rest is one quiet group: one size, one gap. */
 .home-foot,.home .dt-foot{font-size:14px;line-height:1.5;margin:12px 0 0;padding:0;text-align:left}
-.games + .home-foot{margin-top:24px}
+.home-notes{margin-top:24px}
+.home-table{display:none}
 .home-foot a{color:inherit;font-weight:600;text-underline-offset:3px}
 .home .site-links,.doc .site-links{margin-top:24px}

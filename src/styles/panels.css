@@ -35,7 +35,7 @@
 .cards{display:flex;gap:6px;flex-wrap:wrap}
 .best{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;flex-wrap:wrap}
 .best .cards{gap:3px}
-.selbar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.selbar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;margin-top:4px}
 .howto{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 .howto summary{cursor:pointer;font-weight:600;padding:4px 0}
 .howto p{margin:8px 0 0;font-size:15px}

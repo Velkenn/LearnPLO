@@ -75,7 +75,7 @@ function bodyHTML(): string {
   const c = app.challenge;
   const how = `<p>Five hands on the same table for every dealer today: $2/$5, side pots often, and up to two pot calls a hand. Most right wins; ties go to the faster time from Start to your last answer.</p>`;
   if (storeMode() !== 'member') {
-    return `${how}<p class="muted">Members only, so the leaderboard stays real. It’s free, with no password.</p><button class="btn" id="dailySignin">Sign in to play</button>`;
+    return `${how}<p class="muted">Members only, so the leaderboard stays real. It’s free.</p><button class="btn" id="dailySignin">Sign in to play</button>`;
   }
   if (ui.phase === 'error') {
     return `<p class="acct-msg err" role="alert">${esc(ui.msg)}</p>${ui.retry ? `<button class="btn" id="dailyRetry">Try again</button>` : ''}`;

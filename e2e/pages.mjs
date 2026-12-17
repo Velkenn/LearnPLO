@@ -70,6 +70,24 @@ if (await page.$$eval('.board', b => b.length) !== 1) bad.push(['one board on PL
 if (!await page.isVisible('#dailyStrip')) bad.push(['daily strip missing on PLO']);
 await page.close();
 
+// On a computer: the home page shows a table beside the games, and on a game page the questions
+// open beside the table, never over it (styles/wide.css). Phones don't get the home page's table.
+page = await fresh();
+await page.goto(at('/'));
+if (await page.isVisible('.home-table')) bad.push(['home table showing on a phone']);
+for (const [w, h] of [[960, 640], [1280, 800], [1920, 1080]]) {
+  await page.setViewportSize({ width: w, height: h });
+  await page.goto(at('/'));
+  if (!await page.isVisible('.home-table')) bad.push(['home table missing', w]);
+  await page.goto(at('/bombpot/'));
+  await page.waitForSelector('#table .seat');
+  await page.evaluate(() => { document.querySelector('#modalBox').innerHTML = '<h2>Question</h2>'; document.querySelector('#modal').classList.add('open'); });
+  const gap = await page.evaluate(() => document.querySelector('#modalBox').getBoundingClientRect().left - Math.max(...[...document.querySelectorAll('#table, #table .seat')].map(el => el.getBoundingClientRect().right)));
+  if (gap < 0) bad.push(['question covers the table', w, gap]);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) bad.push(['page scrolls sideways', w]);
+}
+await page.close();
+
 // The plain pages: every page links to For schools, Privacy, and Terms, and each one loads.
 const LINKS = ['/schools/', '/privacy/', '/terms/'];
 const siteLinks = pg => pg.$$eval('.site-links a', as => as.map(a => a.getAttribute('href')));

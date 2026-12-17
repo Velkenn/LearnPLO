@@ -21,10 +21,10 @@ export function renderWelcome(): void {
   if (!show) { if (app.S && !box.hidden) dismissWelcome(); box.hidden = true; return; }
   if (!box.hidden && box.innerHTML) return;
   box.innerHTML = isBomb ? `<h2>Practice dealing double board bomb pots</h2>
-    <p>Everyone antes, there's no betting before the flop, and two boards come out. A six- or nine-handed hand plays out on its own. You're the dealer:</p>
+    <p>Everyone antes, there’s no betting before the flop, and two boards come out. A six- or nine-handed hand plays out on its own. You’re the dealer:</p>
     <ul class="welcome-list">
       <li><b>Call the pot.</b> A player says “Pot” and you announce the raise.</li>
-      <li><b>Build side pots.</b> Someone's all in for less, so you split this round's bets into the main pot and a side pot.</li>
+      <li><b>Build side pots.</b> Someone’s all in for less, so you split this round’s bets into the main pot and a side pot.</li>
       <li><b>Split and read.</b> Cut each pot in half, odd chip to the top board, then ship each board to its best hand.</li>
     </ul>
     <p class="muted">Every answer is checked and explained. Free, and no account needed to practice.</p>

@@ -1,22 +1,32 @@
 /* The home page: the list of games. */
-.home .top{margin-bottom:10px}
-.home-lead{font-size:17px;line-height:1.5;margin:4px 0 18px}
-/* A fanned hand of real cards (public domain art, public/cards/) beside the intro. */
-.home-fan{float:right;position:relative;width:146px;height:96px;margin:2px -4px 6px 18px}
-.home-fan img{position:absolute;top:6px;width:56px;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 0 .5px rgba(0,0,0,.45)) drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-.home-fan img:nth-child(1){left:2px;top:12px;transform:rotate(-11deg)}
-.home-fan img:nth-child(2){left:30px;transform:rotate(-3.5deg)}
-.home-fan img:nth-child(3){left:58px;transform:rotate(3.5deg)}
-.home-fan img:nth-child(4){left:86px;top:12px;transform:rotate(11deg)}
-.games{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.wrap.home,.wrap.doc{padding:12px 16px 40px}
+.home .top,.doc .top{margin:4px 0 12px}
+.home-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:8px 0 12px}
+.home-head h1{font:600 34px/1.06 var(--fd);margin:0;text-wrap:balance}
+.home-lead{font-size:17px;line-height:1.5;margin:0 0 24px}
+/* A fanned hand of real cards (public domain art, public/cards/) beside the headline. */
+.home-fan{position:relative;width:136px;height:96px}
+.home-fan img{position:absolute;top:4px;width:56px;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 0 .5px rgba(0,0,0,.45)) drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.home-fan img:nth-child(1){left:0;top:8px;transform:rotate(-11deg)}
+.home-fan img:nth-child(2){left:24px;transform:rotate(-3.5deg)}
+.home-fan img:nth-child(3){left:48px;transform:rotate(3.5deg)}
+.home-fan img:nth-child(4){left:72px;top:8px;transform:rotate(11deg)}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .gamecard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gamelink{display:grid;gap:8px;padding:16px 16px 18px;color:inherit;text-decoration:none;background:linear-gradient(160deg, var(--felt-hi) 0%, var(--felt) 45%, var(--felt-2) 100%);color:#F2E8D8}
-.gname{font:700 26px/1.1 var(--fd);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.gnew{font:600 11px var(--fb);letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:var(--brass);color:var(--brass-ink)}
+.gamelink{display:grid;gap:8px;padding:20px;text-decoration:none;background:var(--felt);color:#F2E8D8}
+.gname{font:600 26px/1.1 var(--fd)}
 .gdesc{font-size:15px;line-height:1.45;color:rgba(242,232,216,.88)}
-.gamelink .btn{justify-self:start;margin-top:4px}
+.gamelink .btn{justify-self:start;margin-top:8px;transition:filter .15s,background-color .15s}
+/* One gold button on the page; the second game's is the same size, in outline. */
+.gamelink .btn.quiet{background:transparent;color:#F2E8D8;box-shadow:inset 0 0 0 1.5px rgba(242,232,216,.45)}
 .gamelink:hover .btn,.gamelink:focus-visible .btn{filter:brightness(1.06)}
-.gdaily{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;font-size:15px;border-top:1px solid var(--line)}
-.gdaily b{margin-right:6px}
-.gdaily::after{content:"›";float:right;color:var(--muted);font-size:18px;line-height:1}
-.home-foot{font-size:14px;line-height:1.5;margin:18px 2px 0}
+.gamelink:hover .btn.quiet,.gamelink:focus-visible .btn.quiet{background:rgba(242,232,216,.1)}
+.gdaily{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:12px 20px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+.gdaily b{font-weight:600}
+.gdaily span{grid-column:1;text-wrap:balance;font-size:14px;color:var(--muted)}
+.gdaily::after{content:"›";grid-area:1/2/3/3;color:var(--muted);font-size:20px;line-height:1}
+/* The rest is one quiet group: one size, one gap. */
+.home-foot,.home .dt-foot{font-size:14px;line-height:1.5;margin:12px 0 0;padding:0;text-align:left}
+.games + .home-foot{margin-top:24px}
+.home-foot a{color:inherit;font-weight:600;text-underline-offset:3px}
+.home .site-links,.doc .site-links{margin-top:24px}

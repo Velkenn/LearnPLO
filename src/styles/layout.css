@@ -58,7 +58,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass)}
 /* weak spots */
 .spots{padding-top:4px}
 .spots-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.spots h2{font:700 25px var(--fd);margin:6px 0 4px;line-height:1.1}
+.spots h2{font:600 25px var(--fd);margin:6px 0 4px;line-height:1.1}
 .spots h3{font:600 15px var(--fb);margin:0}
 .spots p{margin:0 0 10px;line-height:1.45}
 .spots-sub{font-size:14px}
@@ -137,7 +137,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass)}
 
 /* first visit */
 .welcome{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:4px 0 12px}
-.welcome h2{font:700 25px var(--fd);margin:0 0 6px;line-height:1.1}
+.welcome h2{font:600 25px var(--fd);margin:0 0 6px;line-height:1.1}
 .welcome p{margin:0 0 8px;line-height:1.45}
 .welcome-list{margin:0 0 10px;padding-left:18px;line-height:1.45}
 .welcome-list li{margin-bottom:4px}
@@ -200,7 +200,6 @@ table.stats.days td{padding:6px 3px;white-space:nowrap}
 /* DownTracker: one line under the footer, and a card on results and weak spots */
 .dt-foot{text-align:center;font-size:13px;line-height:1.45;margin:4px 0 0;padding:0 8px}
 .dt-foot a{color:inherit;font-weight:600;text-underline-offset:3px}
-.home .dt-foot{text-align:left;padding:0 2px;margin-top:10px}
 .dt-card{margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .dt-card p{margin:0 0 10px;font-size:15px;line-height:1.45}
 /* DownTracker as an App Store listing row: the whole row is the link. */
@@ -224,5 +223,3 @@ table.stats.days td{padding:6px 3px;white-space:nowrap}
 .acct-cls small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .acct-cls .linkbtn{font-size:14px;flex:none}
 .acct-classes .confirm{margin:6px 0 2px}
-.home-join,.home-teach{margin-top:6px}
-.home-join a,.home-teach a{color:inherit;font-weight:600;text-underline-offset:3px}

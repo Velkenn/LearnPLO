@@ -30,9 +30,8 @@
 .seat.idle .plate{padding:6px 3px}
 .seat.acting .plate::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:3px;border-radius:2px;background:var(--brass);animation:think 1.1s ease-in-out infinite alternate}
 @keyframes think{from{opacity:.45}}
-.seat.potting .plate{box-shadow:0 0 0 2px var(--brass),0 0 18px rgba(201,155,47,.75);animation:pulse 1.4s ease-in-out infinite}
-.seat.win .plate{box-shadow:0 0 0 2px #6FD39A,0 0 14px rgba(111,211,154,.55)}
-@keyframes pulse{50%{box-shadow:0 0 0 2px var(--brass),0 0 5px rgba(201,155,47,.3)}}
+.seat.potting .plate{box-shadow:0 0 0 3px var(--brass),0 3px 8px rgba(0,0,0,.45)}
+.seat.win .plate{box-shadow:0 0 0 3px #6FD39A,0 3px 8px rgba(0,0,0,.45)}
 
 /* Face-down cards fan out behind the icon, toward the rail. */
 .fan{position:absolute;z-index:1;display:flex;top:calc(var(--dd)*.08);left:calc(50% + var(--dd)*.1)}

@@ -1,26 +1,28 @@
 /* Plain pages: For schools (/schools/), Privacy (/privacy/), Terms (/terms/). And the site links
    at the bottom of every page. */
-.doc .top{margin-bottom:6px}
-.doc h1{font:700 32px/1.05 var(--fd);margin:14px 0 6px}
-.doc h2{font:700 22px/1.15 var(--fd);margin:26px 0 6px}
-.doc h3{font:600 16px var(--fb);margin:16px 0 4px}
+.doc h1{font:600 32px/1.08 var(--fd);margin:16px 0 8px}
+.doc h2{font:600 24px/1.15 var(--fd);margin:32px 0 8px}
+.doc h3{font:600 16px var(--fb);margin:20px 0 4px}
 .doc p,.doc li{line-height:1.55}
-.doc p{margin:0 0 10px}
+.doc p{margin:0 0 12px}
 .doc ul{margin:0 0 12px;padding-left:20px}
-.doc li{margin:0 0 6px}
+.doc li{margin:0 0 8px}
+.doc li b{font-weight:600}
 .doc a{color:inherit;text-underline-offset:3px}
 .doc-date{font-size:14px;margin:0 0 16px}
 .doc-lead{font-size:17px}
 
 /* For schools */
-.sch-hero{margin:8px 0 18px;padding:18px 16px 20px;border-radius:14px;background:linear-gradient(160deg, var(--felt-hi) 0%, var(--felt) 45%, var(--felt-2) 100%);color:#F2E8D8}
+.sch-hero{margin:0;padding:20px;border-radius:14px;background:var(--felt);color:#F2E8D8}
 .sch-hero h1{margin:0 0 8px;color:#F2E8D8}
 .sch-hero p{color:rgba(242,232,216,.9);font-size:16px}
 .sch-hero .btn{display:inline-block;text-decoration:none;margin-top:4px;color:var(--brass-ink)}
-.sch-steps{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px;counter-reset:step}
-.sch-steps li{counter-increment:step;position:relative;padding:12px 14px 12px 50px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.sch-steps li::before{content:counter(step);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--brass);color:var(--brass-ink);font:700 14px/24px var(--fb);text-align:center}
-.sch-steps b{display:block}
+/* One list, not four cards: hairlines between the steps and a plain number in the margin. */
+.doc .sch-steps{list-style:none;padding:0;margin:0;counter-reset:step}
+.doc .sch-steps li{counter-increment:step;position:relative;padding:12px 0 12px 32px;margin:0;border-top:1px solid var(--line)}
+.doc .sch-steps li:last-child{border-bottom:1px solid var(--line)}
+.sch-steps li::before{content:counter(step);position:absolute;left:0;top:12px;font:600 22px/25px var(--fd);color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.sch-steps b{display:block;font-weight:600}
 .sch-form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:8px}
 .sch-form label{display:block;font:600 14px var(--fb);margin:0 0 4px}
 .sch-form .opt{font-weight:400;color:var(--muted)}
